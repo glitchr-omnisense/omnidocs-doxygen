@@ -8,6 +8,37 @@ compound and public member an API entry. \note, \warning, \see, \since, \depreca
 code example a frame, a \ref a link to its page and anchor, a declaration's file and line a link to
 the repository.
 
+## Installation and a first use
+
+```sh
+composer require omnidocs/doxygen
+```
+
+It reads the XML Doxygen writes (`GENERATE_XML=YES` in the Doxyfile, then `doxygen`). Doxygen is the
+documented project's tool, not a dependency: the package needs PHP 8.2 with ext-dom, no network, no
+account. To try it without Doxygen, read the TinyXML-2 output its tests use, installed with it:
+
+```php
+require __DIR__.'/vendor/autoload.php';
+
+use Omnidocs\Model\Version;
+use Omnidocs\Doxygen\DoxygenSourceFactory;
+
+$source = (new DoxygenSourceFactory())->create(['dir' => __DIR__.'/vendor/omnidocs/doxygen/Tests/Fixtures/tinyxml2']);
+$version = new Version('10.0', $source);
+foreach ($version->pages() as $node) {
+    echo $node->title, "\n";
+}
+echo count($version->symbols()), " API entries\n";
+```
+
+Its tests (`composer install` then `vendor/bin/phpunit` in a checkout, or every package at once in
+[omnidocs' Docker harness](https://github.com/glitchr-omnisense/omnidocs/blob/1.x/docs/harness.md))
+read that committed output: Doxygen is not needed to run them. The harness's `doxygen` service
+regenerates the whole of it with Doxygen 1.11.0.
+
+With a project's own output:
+
 ```php
 $reference = (new Omnidocs\Doxygen\DoxygenSourceFactory())->create(['dir' => 'build/xml']);
 ```

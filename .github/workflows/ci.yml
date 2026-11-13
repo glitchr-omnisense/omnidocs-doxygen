@@ -8,6 +8,8 @@ on:
     branches: ['1.x']
   pull_request:
   workflow_dispatch:
+  # release.yml runs this CI on a tag before the release.
+  workflow_call:
 
 permissions:
   contents: read
@@ -15,6 +17,6 @@ permissions:
 
 jobs:
   package:
-    uses: glitchr-studio/ci/.github/workflows/php-package.yml@138b69073f0983bce077fbb9e1f4e4ad88c77dc7
+    uses: glitchr-studio/ci/.github/workflows/php-package.yml@133c7eda3cd536a2e3478474ead380257375589e # main, 2026-11-09
     with:
       smoke-class: 'Omnidocs\Doxygen\DoxygenSourceFactory'
